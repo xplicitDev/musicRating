@@ -1,6 +1,6 @@
+import "dotenv/config";
 import fs from "fs";
 import path from "path";
-import dotenv from "dotenv";
 import { v2 as cloudinary } from "cloudinary";
 import { fileURLToPath } from "url";
 import ApiError from "../utils/ApiError.js";
@@ -8,14 +8,12 @@ import ApiResponse from "../utils/ApiResponse.js";
 import Image from "../models/Image.model.js"; // Import Image model
 import connectDB from "../db/index.js";
 
-dotenv.config();
-
 // ✅ Cloudinary Configuration
 cloudinary.config({
-  cloud_name: process.env.CLOUDINARY_CLOUD_NAME || "dcm0yakuc",
-  api_key: process.env.CLOUDINARY_API_KEY || "111686871396262",
+  cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+  api_key: process.env.CLOUDINARY_API_KEY,
   api_secret:
-    process.env.CLOUDINARY_API_SECRET || "m7aReiB0WQM674NKkeEq0i23zcg",
+    process.env.CLOUDINARY_API_SECRET,
 });
 
 // Get __dirname equivalent in ES Module
